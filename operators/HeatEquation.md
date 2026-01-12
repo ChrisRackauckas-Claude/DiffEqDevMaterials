@@ -1,6 +1,6 @@
 # Solving the Heat Equation using DiffEqOperators
 
-In this tutorial we will solve the famous heat equation using the explicit discretization on a 2D `space x time` grid. The heat equation is:-
+In this tutorial we will solve the famous heat equation using the explicit discretization on a 2D `space x time` grid. The heat equation is:
         
 $$\frac{\partial u}{\partial t} - \frac{{\partial}^2 u}{\partial x^2} = 0$$
 
@@ -11,7 +11,7 @@ For this example we consider a Dirichlet boundary condition with the initial dis
         julia> u0 = -(x - 0.5).^2 + 1/12;
         julia> A = DerivativeOperator{Float64}(2,2,2pi/511,512,:Dirichlet,:Dirichlet;BC=(u0[1],u0[end]));
 
-Now solving equation as an ODE we have:-
+Now solving the equation as an ODE we have:
     
         julia> prob1 = ODEProblem(A, u0, (0.,10.));
         julia> sol1 = solve(prob1, dense=false, tstops=0:0.01:10);

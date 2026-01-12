@@ -1,3 +1,5 @@
-# Derivation of semi-explicit DAE adjoint
+# Derivation of Semi-Explicit DAE Adjoint
 
-The PDF is at output/main.pdf.
+This document derives the adjoint sensitivity method for semi-explicit differential-algebraic equations (DAEs).
+
+The PDF is available at `output/main.pdf`.

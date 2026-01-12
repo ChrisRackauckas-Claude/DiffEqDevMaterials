@@ -1,3 +1,5 @@
-# A Brief Note on the Nonlinear Systems Arise from Stiff Equations
+# A Brief Note on the Nonlinear Systems that Arise from Stiff Equations
 
-The PDF is at output/main.pdf.
+This note explores the nonlinear systems that arise when solving stiff differential equations using implicit methods.
+
+The PDF is available at `output/main.pdf`.

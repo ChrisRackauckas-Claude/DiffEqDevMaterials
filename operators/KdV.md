@@ -1,9 +1,9 @@
-# Solving the Heat Equation using DiffEqOperators
+# Solving the KdV Equation using DiffEqOperators
 
 In this tutorial we will try to solve the famous **KdV equation** which describes the motion of waves on shallow water surfaces.
-The equation is commonly written as 
+The equation is commonly written as
 
-        $$\frac{\partial u}{\partial t} + \frac{{\partial}^3 u}{\partial t^3} - 6*u*\frac{\partial u}{\partial t} = 0$.
+        $$\frac{\partial u}{\partial t} + \frac{{\partial}^3 u}{\partial x^3} - 6u\frac{\partial u}{\partial x} = 0$$.
 
 Lets consider the cosine wave as the initial waveform and evolve it using the equation with a [periodic boundary condition](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.15.240). This example is taken from [here](https://en.wikipedia.org/wiki/Korteweg%E2%80%93de_Vries_equation).
 
@@ -23,7 +23,7 @@ Now defining our DiffEqOperators
     C = DerivativeOperator{Float64}(3,2,1/99,199,:periodic,:periodic);
 ```
 
-Now call the ODE solver as follows:-
+Now call the ODE solver as follows:
 
     prob1 = ODEProblem(KdV, u0, (0.,5.));
     sol1 = solve(prob1, dense=false, tstops=0:0.01:10);

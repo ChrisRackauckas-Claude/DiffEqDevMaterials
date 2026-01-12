@@ -2,7 +2,7 @@
 
 In this tutorial we will explore the basic functionalities of PDEOperator which is used to obtain the discretizations of PDEs of appropriate derivative and approximation order.
 
-So an operator API is as follows:-
+So an operator API is as follows:
 
     A = DerivativeOperator{T}
         (
@@ -20,11 +20,11 @@ Taking a specific example
     
     A = DerivativeOperator{Float64}(2,2,1/99,10,:Dirichlet,:Dirichlet; BC=(u[1],u[end]))
 
-this is the time independent Dirichlet BC. You can also specify a time dependent Dirichlet BC as follows:-
+this is the time-independent Dirichlet BC. You can also specify a time-dependent Dirichlet BC as follows:
     
     A = DerivativeOperator{Float64}(2,2,1/99,10,:Dirichlet,:Dirichlet; bndry_fn=(t->(u[1]*cos(t)),u[end]))
 
-We have generated an operator which produces the 2nd order approximation of the Laplacian. We can checkout the stencil as follows:-
+We have generated an operator which produces the 2nd order approximation of the Laplacian. We can check out the stencil as follows:
 
     julia> A.stencil_coefs
     3-element SVector{3,Float64}:
@@ -32,9 +32,9 @@ We have generated an operator which produces the 2nd order approximation of the 
      -2.0
       1.0
 
-We can get the linear operator as a matrix as follows:-
+We can get the linear operator as a matrix as follows:
 
-    julia> full(A)
+    julia> Matrix(A)
     10×10 Array{Float64,2}:
      -2.0   1.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
       1.0  -2.0   1.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
@@ -50,7 +50,7 @@ We can get the linear operator as a matrix as follows:-
 Note that we **don't** need to define the `BC` only for `:D0` and `:periodic` boundary conditions so you can ignore it.
 
 
-Now coming to the main functionality of DiffEqOperators ie. taking finite difference discretizations of functions.
+Now coming to the main functionality of DiffEqOperators, i.e., taking finite difference discretizations of functions.
 
     julia> x = collect(0 : 1/99 : 1);
     julia> u0 = x.^2 -x;
@@ -76,8 +76,8 @@ The derivative values at the boundaries are in accordance with the `Dirichlet` b
 
 You can also take derivatives of matrices using `A*M` or `M*A` where the order of multiplication decides the axis along which we want to take derivatives.
 
-    julia> xarr = linspace(0,1,51)
-    julia> yarr = linspace(0,1,101)
+    julia> xarr = range(0, 1, length=51)
+    julia> yarr = range(0, 1, length=101)
     julia> dx = xarr[2]-xarr[1]
     julia> dy = yarr[2]-yarr[1]
     julia> F = [x^2+y for x = xarr, y = yarr]
